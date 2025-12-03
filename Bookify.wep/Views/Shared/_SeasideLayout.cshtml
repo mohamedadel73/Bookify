@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Seaside Hotel</title>
+    <link rel="stylesheet" href="~/css/seaside/styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header class="navbar">
+        <a href="@Url.Action("Index", "Home")" class="logo">Seaside Hotel</a>
+        <nav class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Rooms" asp-action="Index">Rooms</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="login-btn">Log In</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="signup-btn">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <script src="~/js/seaside/nav.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
