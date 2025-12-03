@@ -1,0 +1,102 @@
+@model Bookify.wep.Models.Bookings.CreateBookingDto
+@{
+    ViewData["Title"] = "Complete Your Booking";
+    Layout = "_SeasideLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/seaside/checkout-styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+}
+
+<div class="checkout-page-container container">
+    <h2 class="page-title">Finalize Your Booking</h2>
+
+    <div class="checkout-layout">
+        <div class="booking-details-column">
+            <section class="section-box room-summary">
+                <h3><i class="fas fa-bed"></i> Booking Details</h3>
+                <div class="room-info">
+                    <div class="room-image-small" style="background-image: url('/imgs/room1.jpeg');"></div>
+                    <div class="text-info">
+                        <h4>Room Booking</h4>
+                        <p>Check-in: <span>@Model.CheckIn.ToString("MMM dd, yyyy")</span></p>
+                        <p>Check-out: <span>@Model.CheckOut.ToString("MMM dd, yyyy")</span></p>
+                        <p>Nights: <span>@((Model.CheckOut.DayNumber - Model.CheckIn.DayNumber))</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-box guest-info">
+                <h3><i class="fas fa-user"></i> Guest Information</h3>
+                <p>Please complete the guest information in the payment form below.</p>
+            </section>
+        </div>
+
+        <div class="payment-summary-column">
+            <section class="section-box price-summary">
+                <h3><i class="fas fa-receipt"></i> Price Summary</h3>
+                <div class="price-line">
+                    <span>@((Model.CheckOut.DayNumber - Model.CheckIn.DayNumber)) Nights</span>
+                    <span>$@(Model.CheckIn.DayNumber * 100)</span>
+                </div>
+                <div class="price-line">
+                    <span>Taxes & Fees (15%)</span>
+                    <span>$@((Model.CheckIn.DayNumber * 100 * 0.15).ToString("F2"))</span>
+                </div>
+                <div class="price-total">
+                    <span>Total Due Now</span>
+                    <span class="total-amount">$@((Model.CheckIn.DayNumber * 100 * 1.15).ToString("F2"))</span>
+                </div>
+            </section>
+
+            <section class="section-box payment-form">
+                <h3><i class="fas fa-credit-card"></i> Payment Information</h3>
+                <form asp-action="Create" method="post">
+                    <input type="hidden" asp-for="RoomId" />
+                    <input type="hidden" asp-for="CheckIn" />
+                    <input type="hidden" asp-for="CheckOut" />
+                    <input type="hidden" asp-for="BookingStatus" value="Confirmed" />
+                    
+                    <div class="accepted-cards">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="Gid">Guest ID</label>
+                        <input type="number" asp-for="Gid" class="form-control" required placeholder="Enter Guest ID" />
+                        <span asp-validation-for="Gid" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="cvv">CVV <i class="fas fa-lock"></i></label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn final-pay-btn">
+                        Complete Booking and Pay
+                    </button>
+                    
+                    <p class="security-note"><i class="fas fa-shield-alt"></i> Secure payment processed via SSL.</p>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

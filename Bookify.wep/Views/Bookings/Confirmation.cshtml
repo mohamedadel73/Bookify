@@ -1,0 +1,55 @@
+@model Bookify.wep.Models.Bookings.BookingDto
+@{
+    ViewData["Title"] = "Booking Confirmed";
+    Layout = "_SeasideLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/seaside/confirmation-styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+}
+
+<div class="confirmation-page-container container">
+    <div class="confirmation-box">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        
+        <h1 class="confirmation-title">Your Booking is Confirmed!</h1>
+        <p class="confirmation-subtitle">Thank you for choosing Seaside Hotel. We look forward to welcoming you.</p>
+
+        <div class="summary-details">
+            <div class="detail-line">
+                <span class="label">Confirmation Number:</span>
+                <span class="value ref-number">#SEASIDE@(Model.BookingId.ToString("D8"))</span>
+            </div>
+            <div class="detail-line">
+                <span class="label">Booking ID:</span>
+                <span class="value">@Model.BookingId</span>
+            </div>
+            <div class="detail-line">
+                <span class="label">Room ID:</span>
+                <span class="value">@Model.RoomId</span>
+            </div>
+            <div class="detail-line">
+                <span class="label">Check-in Date:</span>
+                <span class="value">@Model.CheckIn.ToString("MMM dd, yyyy")</span>
+            </div>
+            <div class="detail-line">
+                <span class="label">Check-out Date:</span>
+                <span class="value">@Model.CheckOut.ToString("MMM dd, yyyy")</span>
+            </div>
+            <div class="detail-line">
+                <span class="label">Status:</span>
+                <span class="value">@Model.BookingStatus</span>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <p>A detailed confirmation email has been sent to your registered email address.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn primary-btn back-home-btn">Back to Home Page</a>
+            <a asp-controller="Bookings" asp-action="Details" asp-route-id="@Model.BookingId" class="view-booking-link">View Booking Details</a>
+        </div>
+    </div>
+</div>
+

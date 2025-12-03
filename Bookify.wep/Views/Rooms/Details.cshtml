@@ -1,0 +1,87 @@
+@model Bookify.wep.Models.Rooms.RoomDto
+@{
+    ViewData["Title"] = Model.RoomType;
+    Layout = "_SeasideLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/seaside/room-detail-styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+}
+
+<div class="detail-page-container container">
+    <h1 class="room-name">@Model.RoomType</h1>
+    <p class="room-tagline">Status: @Model.Rstatus - Price: $@Model.Price per night</p>
+
+    <section class="room-gallery">
+        <div class="main-image" style="background-image: url('/imgs/room@(Model.RoomId % 4 + 1).jpeg');"></div>
+        <div class="thumbnail-images">
+            <div class="thumbnail" style="background-image: url('/imgs/room@(Model.RoomId % 4 + 1).jpeg');"></div>
+            <div class="thumbnail" style="background-image: url('/imgs/room@((Model.RoomId % 4 + 1) % 4 + 1).jpeg');"></div>
+            <div class="thumbnail" style="background-image: url('/imgs/room@((Model.RoomId % 4 + 2) % 4 + 1).jpeg');"></div>
+        </div>
+    </section>
+
+    <div class="detail-layout">
+        <div class="description-amenities-column">
+            <section class="description-box">
+                <h2>Room Overview</h2>
+                <p>Experience luxury and comfort in our @Model.RoomType. This room offers elegant decor and first-class amenities.</p>
+                <p>Perfect for your stay, featuring modern facilities and exceptional service.</p>
+            </section>
+
+            <section class="amenities-box">
+                <h2>Key Amenities</h2>
+                <ul class="amenities-list">
+                    <li><i class="fas fa-bed"></i> Comfortable Bed</li>
+                    <li><i class="fas fa-wifi"></i> Complimentary High-Speed Wi-Fi</li>
+                    <li><i class="fas fa-coffee"></i> Coffee Maker and Mini-Bar</li>
+                    <li><i class="fas fa-bath"></i> Ensuite Bathroom</li>
+                    <li><i class="fas fa-tv"></i> Smart TV</li>
+                    <li><i class="fas fa-door-closed"></i> Soundproofed Walls</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="booking-form-column">
+            <div class="quick-book-box">
+                <div class="price-display">
+                    <span class="price-label">Starting From</span>
+                    <span class="price-value">$@Model.Price</span>
+                    <span class="price-suffix">/ night</span>
+                </div>
+
+                <form asp-controller="Bookings" asp-action="Checkout" method="get">
+                    <input type="hidden" name="roomId" value="@Model.RoomId" />
+                    <div class="form-group">
+                        <label for="check-in">Check-in Date</label>
+                        <input type="date" id="check-in" name="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-out">Check-out Date</label>
+                        <input type="date" id="check-out" name="checkOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Guests</label>
+                        <select id="guests" name="guests">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn check-availability-btn">
+                        Reserve Now
+                    </button>
+                </form>
+                
+                <p class="cancellation-policy">Free cancellation up to 48 hours before check-in.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/seaside/rooms-filter.js" asp-append-version="true"></script>
+}
+

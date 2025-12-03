@@ -1,0 +1,77 @@
+@model List<Bookify.wep.Models.Rooms.RoomDto>
+@{
+    ViewData["Title"] = "Our Rooms";
+    Layout = "_SeasideLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/seaside/rooms-styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/seaside/date-utils.css" asp-append-version="true" />
+}
+
+<section class="rooms-page-content container">
+    <header class="rooms-header">
+        <div class="shell-icon-small"></div>
+        <h2 class="section-heading">Our Rooms</h2>
+        <p class="rooms-subtitle">Choose the perfect room for your stay</p>
+    </header>
+
+    <section class="filter-controls container">
+        <div class="date-picker-group">
+            <input id="checkin" type="date" placeholder="Check In Date" aria-describedby="nights-display">
+            <input id="checkout" type="date" placeholder="Check Out Date" aria-describedby="nights-display">
+            <div id="nights-display" class="nights-display" aria-live="polite" style="margin-left:12px; font-weight:700; color:#334;">&nbsp;</div>
+            <select>
+                <option value="">Guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="4">4+ Guests</option>
+            </select>
+            <button class="btn secondary-btn filter-btn">Search</button>
+            <div id="date-error" class="date-error" role="alert" aria-live="assertive" aria-atomic="true" style="display:none; margin-top:8px; font-size:0.95em;"></div>
+        </div>
+        
+        <div class="amenity-filters">
+            <label>Filter By:</label>
+            <button class="filter-option" data-filter="ocean">Ocean View</button>
+            <button class="filter-option" data-filter="king">King Bed</button>
+            <button class="filter-option" data-filter="balcony">Balcony</button>
+            <select class="sort-by">
+                <option value="low-to-high">Sort By Price</option>
+                <option value="high-to-low">Price: High to Low</option>
+            </select>
+        </div>
+    </section>
+
+    <div class="add-room-area container">
+        <a asp-action="Create" class="btn primary-btn add-room-btn">Add Room</a>
+    </div>
+
+    <div class="full-rooms-grid">
+        @foreach (var room in Model)
+        {
+            <div class="room-card-full" data-amenities="@room.RoomType.ToLower()">
+                <div class="room-image room-@(room.RoomType.ToLower().Replace(" ", "-"))"></div>
+                <div class="card-content">
+                    <h3 class="room-title">@room.RoomType</h3>
+                    <p class="room-description">Status: @room.Rstatus</p>
+                    <div class="card-footer">
+                        <p class="room-price">$@room.Price / night</p>
+                        <div class="action-buttons">
+                            <a asp-action="Edit" asp-route-id="@room.RoomId" class="btn secondary-btn edit-room-btn">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@room.RoomId" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this room?');">
+                                <button type="submit" class="btn danger-btn delete-room-btn">Delete</button>
+                            </form>
+                            <a asp-action="Details" asp-route-id="@room.RoomId" class="btn book-room-btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/seaside/rooms-filter.js" asp-append-version="true"></script>
+}
+

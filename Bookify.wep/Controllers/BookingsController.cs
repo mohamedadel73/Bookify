@@ -30,6 +30,13 @@ namespace Bookify.wep.Controllers
             return View(booking.ToDto());
         }
 
+        // GET: Bookings/Checkout
+        public async Task<IActionResult> Checkout(int roomId, DateOnly checkIn, DateOnly checkOut, int guests = 2)
+        {
+            var dto = new CreateBookingDto(roomId, 0, checkIn, checkOut, "Pending");
+            return View(dto);
+        }
+
         // GET: Bookings/Create
         public IActionResult Create()
         {
@@ -46,7 +53,16 @@ namespace Bookify.wep.Controllers
             var entity = dto.ToEntity();
             await _bookings.AddAsync(entity);
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Confirmation), new { id = entity.BookingId });
+        }
+
+        // GET: Bookings/Confirmation
+        public async Task<IActionResult> Confirmation(int id)
+        {
+            var booking = await _bookings.GetByIdAsync(id);
+            if (booking == null) return NotFound();
+
+            return View(booking.ToDto());
         }
 
         // GET: Bookings/Edit/5
